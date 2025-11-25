@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".PerfilEmpleado">
+
+    <LinearLayout
+        android:id="@+id/container"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center_horizontal"
+        android:padding="16dp"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintVertical_bias="0.5"
+        app:layout_constraintHorizontal_bias="0.5">
+
+        <!-- Foto del empleado -->
+        <ImageView
+            android:id="@+id/imgEmpleado"
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:scaleType="centerCrop"
+            android:layout_marginBottom="16dp"
+            android:contentDescription="Foto del empleado"
+            android:clipToOutline="true"
+            android:outlineProvider="background"
+            android:shape="oval"
+            android:padding="2dp"
+            tools:ignore="HardcodedText,UnusedAttribute" />
+
+
+        <!-- Calificación en estrellas -->
+        <LinearLayout
+            android:id="@+id/calificacionContainer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginBottom="16dp">
+
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/btn_star_big_on"/>
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/btn_star_big_on"/>
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/btn_star_big_on"/>
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/btn_star_big_on"/>
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@android:drawable/btn_star_big_off"/>
+        </LinearLayout>
+
+        <!-- Descripción del empleado -->
+        <TextView
+            android:id="@+id/tvDescripcion"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Descripción breve del empleado, su experiencia y habilidades."
+            android:textSize="14sp"
+            android:textColor="#333333"
+            android:layout_marginBottom="16dp"
+            android:gravity="center"
+            android:padding="8dp"/>
+
+        <!-- Contenedor de reseñas -->
+        <LinearLayout
+            android:id="@+id/resenasContainer"
+            android:layout_width="300dp"
+            android:layout_height="150dp"
+            android:orientation="vertical"
+            android:background="#F0F0F0"
+            android:padding="8dp"
+            android:layout_marginBottom="16dp"
+            android:scrollbars="vertical">
+
+            <TextView
+                android:id="@+id/resena1"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Cliente 1: Excelente servicio!"
+                android:textSize="12sp"
+                android:layout_marginBottom="4dp"
+                tools:ignore="HardcodedText" />
+
+            <TextView
+                android:id="@+id/resena2"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Cliente 2: Muy puntual y profesional."
+                android:textSize="12sp"
+                android:textColor="#000000"
+                android:layout_marginBottom="4dp"
+                tools:ignore="HardcodedText" />
+            <!-- Puedes agregar más reseñas aquí -->
+
+        </LinearLayout>
+
+        <!-- Botón de reserva -->
+        <Button
+            android:id="@+id/btnReservar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Reservar"
+            android:backgroundTint="#4CAF50"
+            android:textColor="#FFFFFF"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            tools:ignore="HardcodedText" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/bottomNav"
+        android:layout_width="0dp"
+        android:layout_height="56dp"
+        android:layout_marginBottom="0dp"
+        android:orientation="horizontal"
+        android:background="#CC000000"
+        android:gravity="center"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent">
+
+        <!-- INICIO -->
+        <ImageView
+            android:id="@+id/navInicio"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:src="@android:drawable/ic_menu_mylocation"
+            android:contentDescription="Inicio"
+            android:tint="@android:color/white"
+            android:padding="12dp"
+            tools:ignore="HardcodedText,UseAppTint" />
+
+        <!-- SEGUIMIENTO -->
+        <ImageView
+            android:id="@+id/navSeguimiento"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:src="@android:drawable/ic_menu_view"
+            android:contentDescription="Seguimiento"
+            android:tint="@android:color/white"
+            android:padding="12dp"
+            tools:ignore="HardcodedText,UseAppTint" />
+
+        <!-- PERFIL -->
+        <ImageView
+            android:id="@+id/navPerfil"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:src="@android:drawable/ic_menu_manage"
+            android:contentDescription="Perfil"
+            android:tint="@android:color/white"
+            android:padding="12dp"
+            tools:ignore="HardcodedText,UseAppTint" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
